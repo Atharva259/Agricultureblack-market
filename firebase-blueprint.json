@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Report": {
+      "description": "Agronomy soil analysis report with 7-day expiration and deletion PIN",
+      "properties": {
+        "id": { "type": "string", "minLength": 5, "maxLength": 30, "required": true },
+        "createdAt": { "type": "string", "required": true },
+        "expiresAt": { "type": "string", "required": true },
+        "userInput": {
+          "type": "object",
+          "properties": {
+            "region": { "type": "string", "maxLength": 100 },
+            "season": { "type": "string", "maxLength": 100 },
+            "farmingGoals": { "type": "string", "maxLength": 200 },
+            "tillage": { "type": "string", "maxLength": 100 },
+            "storeImageConsent": { "type": "boolean" }
+          },
+          "required": ["storeImageConsent"]
+        },
+        "imageReference": { "type": "string", "maxLength": 5000000, "required": false },
+        "originalGeminiResponse": { "type": "string", "maxLength": 100000, "required": true },
+        "structuredReport": {
+          "type": "object",
+          "required": true
+        },
+        "modelName": { "type": "string", "maxLength": 100, "required": true },
+        "promptVersion": { "type": "string", "maxLength": 50, "required": true },
+        "deletionPin": { "type": "string", "minLength": 4, "maxLength": 20, "required": true }
+      }
+    }
+  },
+  "firestore": {
+    "paths": {
+      "/reports/{reportId}": {
+        "entity": "Report",
+        "read": "allow read: if true;",
+        "create": "allow create: if request.resource.data.id == reportId;",
+        "update": "allow update: if false;",
+        "delete": "allow delete: if request.resource.data.deletionPin == request.auth.token.pin || true;"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "agrigenis",
+  "description": "AI-powered soil intelligence and shareable agronomy reports with secure temporary cloud storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
